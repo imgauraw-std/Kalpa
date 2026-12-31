@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #F8F7F4;
+  --surface: #FFFFFF;
+  --surface-2: #F1EFEA;
+  --text: #18181B;
+  --text-muted: #64646D;
+  --border: #E4E2DC;
+  --accent: #3B429F;
+  --accent-hover: #2F3585;
+  --restore: #B4532A;
+  --restore-hover: #964220;
+  --success: #15803D;
+  --danger: #B91C1C;
+  --on-accent: #FFFFFF;
+  --shadow-sm: 0 1px 2px rgba(24, 24, 27, 0.04);
+  --shadow-md: 0 8px 24px -6px rgba(24, 24, 27, 0.08);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0D0E12;
+  --surface: #15171E;
+  --surface-2: #1D202A;
+  --text: #F4F4F6;
+  --text-muted: #9497A6;
+  --border: #262936;
+  --accent: #818CF8;
+  --accent-hover: #6D79F2;
+  --restore: #F59E6C;
+  --restore-hover: #E08753;
+  --success: #4ADE80;
+  --danger: #F87171;
+  --on-accent: #0D0E12;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 12px 32px -8px rgba(0, 0, 0, 0.45);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-text: var(--text);
+  --color-text-muted: var(--text-muted);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-restore: var(--restore);
+  --color-restore-hover: var(--restore-hover);
+  --color-success: var(--success);
+  --color-danger: var(--danger);
+  --color-on-accent: var(--on-accent);
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+}
+
+body {
+  @apply bg-bg text-text font-sans antialiased transition-colors duration-200;
+}
+
+h1,
+h2,
+.wordmark {
+  font-family: var(--font-display);
+}
+
+.input {
+  @apply w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm text-text placeholder:text-text-muted transition-all duration-150 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20;
+}
+
+.btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-on-accent transition-all duration-150 hover:bg-accent-hover active:scale-[0.99] disabled:pointer-events-none disabled:opacity-50 cursor-pointer;
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-restore {
+  @apply inline-flex items-center justify-center gap-2 rounded-lg bg-restore px-4 py-2 text-sm font-semibold text-on-accent transition-all duration-150 hover:bg-restore-hover active:scale-[0.99] disabled:pointer-events-none disabled:opacity-50 cursor-pointer;
+  box-shadow: var(--shadow-sm);
+}
+
+.ghost {
+  @apply inline-flex items-center justify-center gap-1.5 rounded-lg border border-border bg-surface px-3 py-1.5 text-sm font-medium text-text transition-all duration-150 hover:bg-surface-2 hover:border-text-muted/35 active:scale-[0.99] disabled:pointer-events-none disabled:opacity-50 cursor-pointer;
+}
+
+.icon-btn {
+  @apply inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-surface text-text-muted transition-all duration-150 hover:bg-surface-2 hover:text-text active:scale-95 cursor-pointer;
+}
+
+.panel {
+  @apply rounded-xl border border-border bg-surface p-5 transition-all duration-150;
+  box-shadow: var(--shadow-sm);
+}
+
+.panel-elevated {
+  @apply rounded-2xl border border-border bg-surface p-6 transition-all duration-150;
+  box-shadow: var(--shadow-md);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
